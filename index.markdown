@@ -1,6 +1,6 @@
 ---
-# Feel free to add content and custom Front Matter to this file.
-# To modify the layout, see https://jekyllrb.com/docs/themes/#overriding-theme-defaults
-
 layout: home
+heading: "Gilbert526"
+subheading: "记录与折腾"
+banner: /assets/images/banners/banner-home-01.jpg
 ---

@@ -1,0 +1,11 @@
+# 画廊条目（可选）
+#
+# 不填这个文件也能用：把图片放进 assets/images/gallery/，画廊页会自动按文件名排序列出。
+# 想控制顺序、加图注、用别的目录时，才在这里登记。登记后自动发现会关闭（以此文件为准）。
+#
+# 格式：
+# - image: /assets/images/gallery/2026-11-25-sunset.jpg
+#   caption: 傍晚的云
+#
+# - image: /assets/images/gallery/2026-11-26-street.jpg
+#   caption: 街角

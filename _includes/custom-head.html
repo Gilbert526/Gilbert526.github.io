@@ -1,0 +1,29 @@
+<script src="{{ '/assets/js/time-local.js' | relative_url }}" defer></script>
+
+<style>
+  .post-meta .post-created {
+    opacity: .78;
+  }
+  .post-meta .post-created[hidden] {
+    display: none;
+  }
+  .post-meta .post-created .js-created-text {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* 顶栏：导航从「绝对定位贴在右边缘」改为紧跟站名右侧排开（仅桌面宽度，移动端仍是汉堡菜单） */
+  @media screen and (min-width: 801px) {
+    .site-header .site-header-inner {
+      display: flex;
+      align-items: center;
+    }
+    .site-header .site-brand {
+      margin-right: 40px;
+      line-height: 1.4;
+    }
+    .site-header .site-nav {
+      position: static;
+      line-height: 1.4;
+    }
+  }
+</style>

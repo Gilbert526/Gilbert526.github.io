@@ -1,25 +1,30 @@
 ---
+layout: default
+title: 页面不存在
 permalink: /404.html
-layout: page
 ---
 
-<style type="text/css" media="screen">
-  .container {
-    margin: 10px auto;
-    max-width: 600px;
+<!-- 占位内容：改这个文件即可：my-blog/404.html -->
+
+<div class="not-found">
+  <h1>404</h1>
+  <p>这个地址没有内容。</p>
+  <p>可能是链接变了（最近改过固定链接规则），也可能是地址拼错了。</p>
+  <p><a href="{{ '/' | relative_url }}">回首页</a> · <a href="{{ '/about/' | relative_url }}">关于</a></p>
+</div>
+
+<style>
+  .not-found {
     text-align: center;
+    padding: 96px 0;
   }
-  h1 {
-    margin: 30px 0;
+  .not-found h1 {
     font-size: 4em;
     line-height: 1;
+    margin: 0 0 12px;
     letter-spacing: -1px;
   }
+  .not-found p {
+    margin: 8px 0;
+  }
 </style>
-
-<div class="container">
-  <h1>404</h1>
-
-  <p><strong>Page not found :(</strong></p>
-  <p>The requested page could not be found.</p>
-</div>

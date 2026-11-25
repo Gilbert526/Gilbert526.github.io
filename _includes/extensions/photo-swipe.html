@@ -1,0 +1,11 @@
+{% comment %}
+  这里覆盖了主题自带的 PhotoSwipe 4 扩展，目的是关掉它。
+
+  原因：
+  1. 主题的脚本在 window.load 时执行 `document.querySelector("section.main")` 后直接 querySelectorAll，
+     画廊页用的是 default 布局、没有 section.main，会抛 TypeError；
+  2. 它依赖 cdnjs 的 PhotoSwipe 4.1.3，且用 `img.width * 2` 估算尺寸，对 4:3 裁切的缩略图会算错宽高比。
+
+  替代方案：assets/js/gallery-lightbox.js + gallery.html 里的 #lightbox 节点，零依赖。
+  想恢复主题原版，删掉这个文件即可。
+{% endcomment %}
