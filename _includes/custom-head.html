@@ -46,4 +46,18 @@
       line-height: 63.84px;
     }
   }
+
+  /* 标签 / 分类页的页面标题 */
+  .segments-title {
+    margin: 0 0 1.4em;
+    font-size: 2em;
+    letter-spacing: -.02em;
+  }
+
+  /* 从 tags.html#xxx 这类锚点跳转时，别让常驻顶栏盖住标题 */
+  .page-segments h2,
+  .post-content h2,
+  .post-content h3 {
+    scroll-margin-top: 84px;
+  }
 </style>

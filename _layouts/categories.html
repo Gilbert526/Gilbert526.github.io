@@ -1,0 +1,18 @@
+---
+layout: framework
+sidebar: category-list
+---
+
+{%- if page.title -%}
+<h1 class="segments-title">{{ page.title | escape }}</h1>
+{%- endif -%}
+
+{{ content }}
+
+{%- if site.posts.size > 0 -%}
+  {%- include functions.html func='get_categories' -%}
+  {% assign categories = return %}
+  {% assign keys = categories %}
+  {% assign field = 'categories' %}
+  {%- include views/segments.html -%}
+{%- endif -%}

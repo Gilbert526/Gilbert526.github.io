@@ -20,9 +20,9 @@ Hi，我是 **Gilbert526**。这里是我的个人站点，用来存放一些不
 
 ## 找到我
 
-- Bilibili [Gilbert526](https://space.bilibili.com/68861319)
+- Bilibili: [Gilbert526](https://space.bilibili.com/68861319)
 - 邮箱：[circular.pearlloop@gmail.com](mailto:circular.pearlloop@gmail.com)
-- GitHub：[Gilbert526](https://github.com/Gilbert526)
+- GitHub: [Gilbert526](https://github.com/Gilbert526)
 
 <!--
 编辑位置：my-blog/about.markdown
