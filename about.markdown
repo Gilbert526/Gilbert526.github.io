@@ -2,9 +2,11 @@
 layout: about
 title: 关于
 permalink: /about/
+banner: /assets/images/banners/banner-home-01.jpg
+banner_html: banner-simple.html
+heading: 关于
+subheading: 这个站点，和写它的人
 ---
-
-# 关于
 
 <!-- 占位内容：正式写的时候整段替换掉。改这个文件即可：my-blog/about.markdown -->
 
@@ -18,7 +20,7 @@ Hi，我是 **Gilbert526**。这里是我的个人站点，用来存放一些不
 
 ## 找到我
 
-- Bilibili [https://space.bilibili.com/68861319](https://space.bilibili.com/68861319)
+- Bilibili [Gilbert526](https://space.bilibili.com/68861319)
 - 邮箱：[circular.pearlloop@gmail.com](mailto:circular.pearlloop@gmail.com)
 - GitHub：[Gilbert526](https://github.com/Gilbert526)
 
