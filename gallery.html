@@ -7,36 +7,76 @@ heading: 画廊
 subheading: 一些照片和截图
 ---
 
-{%- assign entries = site.data.gallery -%}
-{%- assign auto_files = site.static_files | where_exp: "f", "f.path contains '/assets/images/gallery/'" | sort: "name" -%}
+{%- assign manual = site.data.gallery -%}
+{%- assign generated = site.data.gallery_generated.items -%}
 
-{%- if entries and entries.size > 0 -%}
+{%- comment -%}
+  灯箱里显示哪些行政区划层级：这里写 OSM 的 admin_level 数字，按顺序拼接。
+  清单里每一级都是一个固定字段，没有就是空字符串，例如
+    place.zh = { "2": "日本", "3": "", "4": "宫城县", "5": "", "6": "宫城郡", "7": "", "8": "松岛町" }
+  2=国家 4=省/州 6=郡/县 8=市/町，3/5/7 基本没有对应字段。
+{%- endcomment -%}
+{%- assign place_levels = "2,4,6,7,8" | split: "," -%}
 
-<div class="gallery-grid">
-  {%- for item in entries %}
+{%- if manual and manual.size > 0 -%}
+
+<div class="gallery-grid" data-justified-gallery>
+  {%- for item in manual %}
+  {%- assign mw = item.width | default: 0 -%}
+  {%- assign mh = item.height | default: 0 -%}
   <figure class="gallery-item">
     <a class="gallery-link" href="{{ item.image | relative_url }}"
        data-gallery-item data-caption="{{ item.caption | default: '' | escape }}">
-      <img src="{{ item.image | relative_url }}" alt="{{ item.caption | default: '照片' | escape }}" loading="lazy">
+      <img src="{{ item.thumb | default: item.image | relative_url }}"
+           {% if mw > 0 and mh > 0 %}width="{{ mw }}" height="{{ mh }}"{% endif %}
+           alt="{{ item.caption | default: '照片' | escape }}" loading="lazy" decoding="async">
     </a>
-    {%- if item.caption %}
-    <figcaption>{{ item.caption }}</figcaption>
-    {%- endif %}
   </figure>
   {%- endfor %}
 </div>
 
-{%- elsif auto_files.size > 0 -%}
+{%- elsif generated.size > 0 -%}
 
-<div class="gallery-grid">
-  {%- for f in auto_files %}
-  {%- assign label = f.name | split: '.' | first %}
+<div class="gallery-grid" data-justified-gallery>
+  {%- for item in generated %}
+  {%- assign m = item.meta %}
+  {%- assign override = site.data.places_manual[item.file] %}
+  {%- if override %}
+    {%- assign p = override %}
+  {%- else %}
+    {%- assign p = item.place %}
+  {%- endif %}
+  {%- assign zh_text = '' %}
+  {%- assign local_text = '' %}
+  {%- if p %}
+    {%- assign probe = p.zh["2"] | default: p.zh["4"] | default: p.zh["6"] | default: p.zh["8"] %}
+    {%- if probe %}
+      {%- for lv in place_levels %}
+        {%- assign zv = p.zh[lv] %}
+        {%- if zv.size > 0 %}{% assign zh_text = zh_text | append: zv | append: ' ' %}{% endif %}
+        {%- assign lv_local = p.local[lv] %}
+        {%- if lv_local.size > 0 %}{% assign local_text = local_text | append: lv_local | append: ' ' %}{% endif %}
+      {%- endfor %}
+    {%- else %}
+      {%- assign zh_text = p.zh %}
+      {%- assign local_text = p.local %}
+    {%- endif %}
+  {%- endif %}
   <figure class="gallery-item">
-    <a class="gallery-link" href="{{ f.path | relative_url }}"
-       data-gallery-item data-caption="{{ label | escape }}">
-      <img src="{{ f.path | relative_url }}" alt="{{ label | escape }}" loading="lazy">
+    <a class="gallery-link" href="{{ item.full | relative_url }}"
+       data-gallery-item
+       data-date="{{ item.taken_at }}"
+       data-camera="{{ m.camera | default: '' | escape }}"
+       data-lens="{{ m.lens | default: '' | escape }}"
+       data-aperture="{{ m.aperture | default: '' | escape }}"
+       data-shutter="{{ m.shutter | default: '' | escape }}"
+       data-iso="{{ m.iso | default: '' }}"
+       data-place="{{ zh_text | strip | escape }}"
+       data-place-local="{{ local_text | strip | escape }}">
+      <img src="{{ item.thumb | relative_url }}"
+           width="{{ item.width }}" height="{{ item.height }}"
+           alt="{{ item.file | escape }}" loading="lazy" decoding="async">
     </a>
-    <figcaption>{{ label }}</figcaption>
   </figure>
   {%- endfor %}
 </div>
@@ -45,8 +85,8 @@ subheading: 一些照片和截图
 
 <div class="gallery-empty">
   <p>这里还没有图片。</p>
-  <p>把图片放进 <code>assets/images/gallery/</code>，它们会自动出现在这里；<br>
-     也可以在 <code>_data/gallery.yml</code> 里手动登记顺序和图注。</p>
+  <p>把原图丢进站点根目录的 <code>gallery/</code>（已被 gitignore），<br>
+     压缩副本会由 <code>_scripts/optimize-gallery.ps1</code> 自动生成到 <code>assets/images/gallery/</code>。</p>
 </div>
 
 {%- endif -%}
@@ -58,44 +98,56 @@ subheading: 一些照片和截图
   <figure class="lightbox-stage">
     <img class="lightbox-img" alt="">
     <figcaption class="lightbox-caption"></figcaption>
+    <div class="lightbox-info"></div>
   </figure>
   <div class="lightbox-counter"></div>
 </div>
 
+<script src="{{ '/assets/js/gallery-layout.js' | relative_url }}" defer></script>
 <script src="{{ '/assets/js/gallery-lightbox.js' | relative_url }}" defer></script>
 
 <style>
   .gallery-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 18px;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 8px;
     padding: 40px 0 64px;
+  }
+  /* JS 接管后切成「等高行 + 按比例分配宽度」的密排 */
+  .gallery-grid.is-justified {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+  .gallery-grid.is-justified .gallery-item {
+    flex: 0 0 auto;
   }
   .gallery-item {
     margin: 0;
   }
+  .gallery-grid:not(.is-justified) .gallery-item {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: 6px;
+  }
   .gallery-link {
     display: block;
+    width: 100%;
+    height: 100%;
     overflow: hidden;
-    border-radius: 8px;
-    border: 1px solid rgba(128, 128, 128, .25);
+    border-radius: 6px;
     background: rgba(128, 128, 128, .06);
   }
   .gallery-item img {
     display: block;
     width: 100%;
-    aspect-ratio: 4 / 3;
+    height: 100%;
     object-fit: cover;
-    transition: transform .35s ease;
+    transition: transform .35s ease, filter .35s ease;
   }
   .gallery-link:hover img {
-    transform: scale(1.03);
-  }
-  .gallery-item figcaption {
-    font-size: .85em;
-    line-height: 1.5;
-    opacity: .7;
-    margin-top: 8px;
+    transform: scale(1.02);
+    filter: brightness(1.04);
   }
 
   .gallery-empty {
@@ -147,6 +199,18 @@ subheading: 一些照片和截图
     color: rgba(255, 255, 255, .85);
     font-size: .9em;
     text-align: center;
+  }
+  .lightbox-info {
+    color: rgba(255, 255, 255, .72);
+    font-size: .82em;
+    line-height: 1.7;
+    text-align: center;
+  }
+  .lightbox-info:empty {
+    display: none;
+  }
+  .lightbox-info .lightbox-place {
+    color: rgba(255, 255, 255, .9);
   }
   .lightbox-btn {
     position: absolute;

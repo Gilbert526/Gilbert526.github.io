@@ -3,3 +3,10 @@ _site
 .jekyll-cache
 .jekyll-metadata
 vendor
+
+# 原始照片只留在本地：_scripts/optimize-gallery.ps1 会把它们压缩后
+# 生成到 assets/images/gallery/，仓库里只放压缩副本。
+/gallery
+
+# 上次成功的 Overpass 镜像，本机状态，不进仓库
+/.overpass-endpoint

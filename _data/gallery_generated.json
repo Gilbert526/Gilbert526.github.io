@@ -1,0 +1,294 @@
+{
+  "schema": 5,
+  "generated_at": "2026-11-27T22:35:38Z",
+  "items": [
+    {
+      "file": "dsc2575",
+      "full": "/assets/images/gallery/dsc2575.jpg",
+      "thumb": "/assets/images/gallery/thumbs/dsc2575.jpg",
+      "width": 1600,
+      "height": 1065,
+      "source": "_DSC2575.jpg",
+      "source_mtime": 1775438583,
+      "source_size": 12938063,
+      "taken_at": "2026-04",
+      "meta": {
+        "camera": "NIKON Z 6",
+        "lens": "NIKKOR Z 70-200mm f/2.8 VR S",
+        "aperture": "f/8",
+        "shutter": "47s",
+        "iso": 100
+      },
+      "place": {
+        "zh": {
+          "2": "英国",
+          "3": "",
+          "4": "英格兰",
+          "5": "",
+          "6": "West Yorkshire",
+          "7": "",
+          "8": "Calderdale"
+        },
+        "local": {
+          "2": "United Kingdom",
+          "3": "",
+          "4": "England",
+          "5": "",
+          "6": "West Yorkshire",
+          "7": "",
+          "8": "Calderdale"
+        }
+      }
+    },
+    {
+      "file": "dsc2940",
+      "full": "/assets/images/gallery/dsc2940.jpg",
+      "thumb": "/assets/images/gallery/thumbs/dsc2940.jpg",
+      "width": 1600,
+      "height": 1065,
+      "source": "_DSC2940.jpg",
+      "source_mtime": 1776638859,
+      "source_size": 19174163,
+      "taken_at": "2026-04",
+      "meta": {
+        "camera": "NIKON Z 6",
+        "lens": "NIKKOR Z 70-200mm f/2.8 VR S",
+        "aperture": "f/2.8",
+        "shutter": "1/4000",
+        "iso": 100
+      },
+      "place": {
+        "zh": {
+          "2": "英国",
+          "3": "",
+          "4": "英格兰",
+          "5": "",
+          "6": "Westmorland and Furness",
+          "7": "",
+          "8": "Aisgill"
+        },
+        "local": {
+          "2": "United Kingdom",
+          "3": "",
+          "4": "England",
+          "5": "",
+          "6": "Westmorland and Furness",
+          "7": "",
+          "8": "Aisgill"
+        }
+      }
+    },
+    {
+      "file": "dsc2971",
+      "full": "/assets/images/gallery/dsc2971.jpg",
+      "thumb": "/assets/images/gallery/thumbs/dsc2971.jpg",
+      "width": 1600,
+      "height": 1065,
+      "source": "_DSC2971.jpg",
+      "source_mtime": 1776638864,
+      "source_size": 17612526,
+      "taken_at": "2026-04",
+      "meta": {
+        "camera": "NIKON Z 6",
+        "lens": "NIKKOR Z 70-200mm f/2.8 VR S",
+        "aperture": "f/2.8",
+        "shutter": "1/2000",
+        "iso": 100
+      },
+      "place": {
+        "zh": {
+          "2": "英国",
+          "3": "",
+          "4": "英格兰",
+          "5": "",
+          "6": "Westmorland and Furness",
+          "7": "",
+          "8": "Aisgill"
+        },
+        "local": {
+          "2": "United Kingdom",
+          "3": "",
+          "4": "England",
+          "5": "",
+          "6": "Westmorland and Furness",
+          "7": "",
+          "8": "Aisgill"
+        }
+      }
+    },
+    {
+      "file": "dsc3149",
+      "full": "/assets/images/gallery/dsc3149.jpg",
+      "thumb": "/assets/images/gallery/thumbs/dsc3149.jpg",
+      "width": 1600,
+      "height": 1065,
+      "source": "_DSC3149.jpg",
+      "source_mtime": 1776638904,
+      "source_size": 17455610,
+      "taken_at": "2026-04",
+      "meta": {
+        "camera": "NIKON Z 6",
+        "lens": "NIKKOR Z 70-200mm f/2.8 VR S",
+        "aperture": "f/2.8",
+        "shutter": "1/2500",
+        "iso": 100
+      },
+      "place": {
+        "zh": "英国 英格兰 York and North Yorkshire Ingleton",
+        "local": "United Kingdom England York and North Yorkshire Ingleton"
+      }
+    },
+    {
+      "file": "dsc1677",
+      "full": "/assets/images/gallery/dsc1677.jpg",
+      "thumb": "/assets/images/gallery/thumbs/dsc1677.jpg",
+      "width": 1600,
+      "height": 1065,
+      "source": "_DSC1677.jpg",
+      "source_mtime": 1770901624,
+      "source_size": 17005145,
+      "taken_at": "2026-02",
+      "meta": {
+        "camera": "NIKON Z 6",
+        "lens": "NIKKOR Z 70-200mm f/2.8 VR S",
+        "aperture": "f/2.8",
+        "shutter": "1/1000",
+        "iso": 100
+      },
+      "place": {
+        "zh": {
+          "2": "英国",
+          "3": "",
+          "4": "英格兰",
+          "5": "",
+          "6": "Warrington",
+          "7": "",
+          "8": "温威克"
+        },
+        "local": {
+          "2": "United Kingdom",
+          "3": "",
+          "4": "England",
+          "5": "",
+          "6": "Warrington",
+          "7": "",
+          "8": "Winwick"
+        }
+      }
+    },
+    {
+      "file": "dsc0882",
+      "full": "/assets/images/gallery/dsc0882.jpg",
+      "thumb": "/assets/images/gallery/thumbs/dsc0882.jpg",
+      "width": 1600,
+      "height": 2405,
+      "source": "_DSC0882.jpg",
+      "source_mtime": 1769137861,
+      "source_size": 18486212,
+      "taken_at": "2026-01",
+      "meta": {
+        "camera": "NIKON Z 6",
+        "lens": "24.0-70.0 mm f/2.8",
+        "aperture": "f/5.6",
+        "shutter": "1/400",
+        "iso": 100
+      },
+      "place": {
+        "zh": {
+          "2": "日本",
+          "3": "",
+          "4": "福岛县",
+          "5": "",
+          "6": "大沼郡",
+          "7": "",
+          "8": "三島町"
+        },
+        "local": {
+          "2": "日本",
+          "3": "",
+          "4": "福島県",
+          "5": "",
+          "6": "大沼郡",
+          "7": "",
+          "8": "三島町"
+        }
+      }
+    },
+    {
+      "file": "dsc1223",
+      "full": "/assets/images/gallery/dsc1223.jpg",
+      "thumb": "/assets/images/gallery/thumbs/dsc1223.jpg",
+      "width": 1600,
+      "height": 1065,
+      "source": "_DSC1223.jpg",
+      "source_mtime": 1769137889,
+      "source_size": 14122394,
+      "taken_at": "2026-01",
+      "meta": {
+        "camera": "NIKON Z 6",
+        "lens": "NIKKOR Z 70-200mm f/2.8 VR S",
+        "aperture": "f/2.8",
+        "shutter": "1/125",
+        "iso": 100
+      },
+      "place": {
+        "zh": {
+          "2": "日本",
+          "3": "",
+          "4": "宫城县",
+          "5": "",
+          "6": "",
+          "7": "",
+          "8": "鹽竃市"
+        },
+        "local": {
+          "2": "日本",
+          "3": "",
+          "4": "宮城県",
+          "5": "",
+          "6": "",
+          "7": "",
+          "8": "塩竈市"
+        }
+      }
+    },
+    {
+      "file": "dsc0836",
+      "full": "/assets/images/gallery/dsc0836.jpg",
+      "thumb": "/assets/images/gallery/thumbs/dsc0836.jpg",
+      "width": 1600,
+      "height": 1065,
+      "source": "_DSC0836.jpg",
+      "source_mtime": 1769137856,
+      "source_size": 28005094,
+      "taken_at": "2025-12",
+      "meta": {
+        "camera": "NIKON Z 6",
+        "lens": "NIKKOR Z 70-200mm f/2.8 VR S",
+        "aperture": "f/4",
+        "shutter": "1/160",
+        "iso": 100
+      },
+      "place": {
+        "zh": {
+          "2": "日本",
+          "3": "",
+          "4": "福岛县",
+          "5": "",
+          "6": "大沼郡",
+          "7": "金山町",
+          "8": ""
+        },
+        "local": {
+          "2": "日本",
+          "3": "",
+          "4": "福島県",
+          "5": "",
+          "6": "大沼郡",
+          "7": "金山町",
+          "8": ""
+        }
+      }
+    }
+  ]
+}

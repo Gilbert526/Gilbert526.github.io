@@ -13,6 +13,7 @@
 
   var imgEl = overlay.querySelector('.lightbox-img');
   var captionEl = overlay.querySelector('.lightbox-caption');
+  var infoEl = overlay.querySelector('.lightbox-info');
   var counterEl = overlay.querySelector('.lightbox-counter');
   var btnClose = overlay.querySelector('.lightbox-close');
   var btnPrev = overlay.querySelector('.lightbox-prev');
@@ -24,10 +25,46 @@
   function itemAt(index) {
     var link = links[(index + links.length) % links.length];
     return {
+      link: link,
       src: link.getAttribute('href'),
       caption: link.getAttribute('data-caption') || '',
       alt: link.querySelector('img') ? link.querySelector('img').alt : '',
     };
+  }
+
+  // 信息面板：年月、机身/镜头、曝光参数、地点
+  function buildInfo(link) {
+    var rows = [];
+    var date = link.getAttribute('data-date') || '';
+    if (/^\d{4}-\d{2}$/.test(date)) {
+      rows.push({ text: date.slice(0, 4) + ' 年 ' + parseInt(date.slice(5, 7), 10) + ' 月' });
+    } else if (date) {
+      rows.push({ text: date });
+    }
+
+    var gear = [link.getAttribute('data-camera'), link.getAttribute('data-lens')]
+      .filter(Boolean)
+      .join(' · ');
+    if (gear) { rows.push({ text: gear }); }
+
+    var iso = link.getAttribute('data-iso') || '';
+    var exposure = [
+      link.getAttribute('data-aperture'),
+      link.getAttribute('data-shutter'),
+      iso ? 'ISO ' + iso : ''
+    ].filter(Boolean).join(' · ');
+    if (exposure) { rows.push({ text: exposure }); }
+
+    var place = link.getAttribute('data-place') || '';
+    var placeLocal = link.getAttribute('data-place-local') || '';
+    if (place || placeLocal) {
+      var text = place && placeLocal && place !== placeLocal
+        ? place + ' / ' + placeLocal
+        : (place || placeLocal);
+      rows.push({ text: text, className: 'lightbox-place' });
+    }
+
+    return rows;
   }
 
   function render() {
@@ -40,6 +77,16 @@
     var many = links.length > 1;
     btnPrev.hidden = !many;
     btnNext.hidden = !many;
+
+    if (infoEl) {
+      infoEl.textContent = '';
+      buildInfo(item.link).forEach(function (row) {
+        var div = document.createElement('div');
+        if (row.className) { div.className = row.className; }
+        div.textContent = row.text;
+        infoEl.appendChild(div);
+      });
+    }
   }
 
   function open(index) {

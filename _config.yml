@@ -40,6 +40,13 @@ github_username:  Gilbert526
 # Build settings
 #theme: minima
 remote_theme: "jeffreytse/jekyll-theme-yat"
+
+# ./gallery 是本地原图暂存区（已 gitignore），不参与构建；
+# 压缩后的副本由 _scripts/optimize-gallery.ps1 生成到 assets/images/gallery/。
+# 注意必须写 "gallery/"，只写 gallery 会连 gallery.html 一起排除（Jekyll 的 exclude 是前缀匹配）。
+exclude:
+  - "gallery/"
+
 plugins:
   - jekyll-feed
   - jekyll-seo-tag
@@ -290,3 +297,5 @@ header_pages:
 #     link: /categories/
 #   - name: 关于
 #     link: /about/
+
+
