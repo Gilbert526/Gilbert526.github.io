@@ -1,25 +1,208 @@
 {
-  "schema": 5,
+  "schema": 6,
   "places": {
-    "033647b4c6ea": {
+    "12ed568d883d": {
       "zh": {
-        "2": "日本",
-        "3": "",
-        "4": "福岛县",
-        "5": "",
-        "6": "大沼郡",
-        "7": "金山町",
-        "8": ""
+        "country": "日本",
+        "state": "",
+        "province": "福岛县",
+        "state_district": "",
+        "county": "大沼郡",
+        "municipality": "",
+        "city": "",
+        "town": "三島町",
+        "village": "",
+        "district": "",
+        "city_district": ""
       },
       "local": {
-        "2": "日本",
-        "3": "",
-        "4": "福島県",
-        "5": "",
-        "6": "大沼郡",
-        "7": "金山町",
-        "8": ""
-      }
+        "country": "日本",
+        "state": "",
+        "province": "福島県",
+        "state_district": "",
+        "county": "大沼郡",
+        "municipality": "",
+        "city": "",
+        "town": "三島町",
+        "village": "",
+        "district": "",
+        "city_district": ""
+      },
+      "source": "nominatim"
+    },
+    "c3a4dccf696f": {
+      "zh": {
+        "country": "日本",
+        "state": "",
+        "province": "宫城县",
+        "state_district": "",
+        "county": "",
+        "municipality": "",
+        "city": "鹽竃市",
+        "town": "",
+        "village": "",
+        "district": "",
+        "city_district": ""
+      },
+      "local": {
+        "country": "日本",
+        "state": "",
+        "province": "宮城県",
+        "state_district": "",
+        "county": "",
+        "municipality": "",
+        "city": "塩竈市",
+        "town": "",
+        "village": "",
+        "district": "",
+        "city_district": ""
+      },
+      "source": "nominatim"
+    },
+    "d85b96292c15": {
+      "zh": {
+        "country": "英国",
+        "state": "英格兰",
+        "province": "",
+        "state_district": "York and North Yorkshire",
+        "county": "North Yorkshire",
+        "municipality": "",
+        "city": "",
+        "town": "",
+        "village": "Ingleton",
+        "district": "",
+        "city_district": ""
+      },
+      "local": {
+        "country": "United Kingdom",
+        "state": "England",
+        "province": "",
+        "state_district": "York and North Yorkshire",
+        "county": "North Yorkshire",
+        "municipality": "",
+        "city": "",
+        "town": "",
+        "village": "Ingleton",
+        "district": "",
+        "city_district": ""
+      },
+      "source": "nominatim"
+    },
+    "033647b4c6ea": {
+      "zh": {
+        "country": "日本",
+        "state": "",
+        "province": "福岛县",
+        "state_district": "",
+        "county": "大沼郡",
+        "municipality": "",
+        "city": "",
+        "town": "金山町",
+        "village": "",
+        "district": "",
+        "city_district": ""
+      },
+      "local": {
+        "country": "日本",
+        "state": "",
+        "province": "福島県",
+        "state_district": "",
+        "county": "大沼郡",
+        "municipality": "",
+        "city": "",
+        "town": "金山町",
+        "village": "",
+        "district": "",
+        "city_district": ""
+      },
+      "source": "nominatim"
+    },
+    "bfdefc8cd9c9": {
+      "zh": {
+        "country": "英国",
+        "state": "英格兰",
+        "province": "",
+        "state_district": "West Yorkshire",
+        "county": "",
+        "municipality": "",
+        "city": "Calderdale",
+        "town": "Ripponden",
+        "village": "",
+        "district": "",
+        "city_district": ""
+      },
+      "local": {
+        "country": "United Kingdom",
+        "state": "England",
+        "province": "",
+        "state_district": "West Yorkshire",
+        "county": "",
+        "municipality": "",
+        "city": "Kirklees",
+        "town": "Ripponden",
+        "village": "",
+        "district": "",
+        "city_district": ""
+      },
+      "source": "nominatim"
+    },
+    "05e38541a8af": {
+      "zh": {
+        "country": "英国",
+        "state": "英格兰",
+        "province": "",
+        "state_district": "",
+        "county": "Warrington",
+        "municipality": "",
+        "city": "",
+        "town": "",
+        "village": "温威克",
+        "district": "",
+        "city_district": ""
+      },
+      "local": {
+        "country": "United Kingdom",
+        "state": "England",
+        "province": "",
+        "state_district": "",
+        "county": "Warrington",
+        "municipality": "",
+        "city": "",
+        "town": "",
+        "village": "Winwick",
+        "district": "",
+        "city_district": ""
+      },
+      "source": "nominatim"
+    },
+    "c824b48d62de": {
+      "zh": {
+        "country": "英国",
+        "state": "英格兰",
+        "province": "",
+        "state_district": "",
+        "county": "Westmorland and Furness",
+        "municipality": "",
+        "city": "",
+        "town": "",
+        "village": "",
+        "district": "",
+        "city_district": ""
+      },
+      "local": {
+        "country": "United Kingdom",
+        "state": "England",
+        "province": "",
+        "state_district": "",
+        "county": "Westmorland and Furness",
+        "municipality": "",
+        "city": "",
+        "town": "",
+        "village": "",
+        "district": "",
+        "city_district": ""
+      },
+      "source": "nominatim"
     }
   }
 }

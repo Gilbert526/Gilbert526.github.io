@@ -1,9 +1,9 @@
 # Resize photos dropped into ./gallery into web-ready copies, record their
 # camera metadata, and look up their GPS position once per location.
 #
-# Location lookup uses the Overpass API (is_in query), which returns every
-# administrative boundary containing the point together with its real
-# admin_level, so no per-country rules are needed. Levels 2..8 are stored.
+# Location lookup uses the Nominatim reverse API. Its address object is a
+# semantic dictionary (country / state / county / city ...), so the JSON keeps
+# those names as fixed keys instead of inventing admin_level numbers.
 #
 #   gallery/<name>.jpg  -> assets/images/gallery/<slug>.jpg          (max 1600px wide)
 #                       -> assets/images/gallery/thumbs/<slug>.jpg   (max 600px wide)
@@ -30,16 +30,6 @@ param(
     [int]$FullQuality = 82,
     [int]$ThumbQuality = 78,
     [string]$UserAgent = 'mikanmikan-blog-gallery/1.0 (+https://www.mikanmikan.cc)',
-    [string[]]$OverpassUrl = @(
-        'https://overpass-api.de/api/interpreter',
-        'https://z.overpass-api.de/api/interpreter',
-        'https://overpass.kumi.systems/api/interpreter',
-        'https://overpass.private.coffee/api/interpreter',
-        'https://overpass.osm.ch/api/interpreter',
-        'https://overpass.osm.jp/api/interpreter',
-        'https://overpass.openstreetmap.ru/api/interpreter',
-        'https://maps.mail.ru/osm/tools/overpass/api/interpreter'
-    ),
     [string]$Proxy,
     [int]$TimeoutSec = 20,
     [switch]$Force,
@@ -263,7 +253,7 @@ $placeCache = @{}
 if (Test-Path -LiteralPath $PlaceCachePath) {
     try {
         $rawPlaces = Get-Content -LiteralPath $PlaceCachePath -Raw | ConvertFrom-Json
-        if ($rawPlaces.schema -eq 5 -and $rawPlaces.places) {
+        if ($rawPlaces.schema -eq 6 -and $rawPlaces.places) {
             foreach ($prop in $rawPlaces.places.PSObject.Properties) {
                 $placeCache[$prop.Name] = $prop.Value
             }
@@ -276,21 +266,20 @@ if (Test-Path -LiteralPath $PlaceCachePath) {
 }
 $placeCacheDirty = $false
 $lastRequestAt = [datetime]::MinValue
-
-# Remember the last endpoint that actually answered, so the next run does not
-# spend a minute rediscovering it.
-$endpointFile = Join-Path $siteRoot '.overpass-endpoint'
-$script:activeEndpoint = $null
 $script:networkDown = $false
-if (Test-Path -LiteralPath $endpointFile) {
-    $savedEndpoint = (Get-Content -LiteralPath $endpointFile -Raw).Trim()
-    if ($savedEndpoint) { $script:activeEndpoint = $savedEndpoint }
-}
+
+# Nominatim's address object is a semantic dictionary, not a numbered hierarchy.
+# Keep every level down to the municipality (city / town / village); missing ones
+# stay as empty strings so the template can pick which keys to show.
+$script:PlaceKeys = @(
+    'country', 'state', 'province', 'state_district', 'county',
+    'municipality', 'city', 'town', 'village', 'district', 'city_district'
+)
 
 function Save-PlaceCache {
     if (-not $script:placeCacheDirty) { return }
     $cacheObject = [pscustomobject]@{
-        schema = 5
+        schema = 6
         places = [pscustomobject]$script:placeCache
     }
     $cacheJson = $cacheObject | ConvertTo-Json -Depth 6
@@ -308,120 +297,52 @@ function Get-PlaceKey([double]$lat, [double]$lon) {
     return [System.BitConverter]::ToString($bytes).Replace('-', '').ToLowerInvariant().Substring(0, 12)
 }
 
-function Invoke-Overpass([double]$lat, [double]$lon) {
-    $query = '[out:json][timeout:25];is_in({0},{1});out tags;' -f $lat, $lon
+function Invoke-Nominatim([double]$lat, [double]$lon, [string]$language) {
+    $url = 'https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=18&addressdetails=1&namedetails=1&lat={0}&lon={1}' -f $lat, $lon
+    if ($language) { $url += '&accept-language=' + $language }
 
-    # Try the endpoint that worked last time first, then walk the mirror list.
-    $endpoints = @()
-    if ($script:activeEndpoint) { $endpoints += $script:activeEndpoint }
-    foreach ($url in $OverpassUrl) {
-        if ($endpoints -notcontains $url) { $endpoints += $url }
+    $wait = 1.1 - ((Get-Date) - $script:lastRequestAt).TotalSeconds
+    if ($wait -gt 0) { Start-Sleep -Milliseconds ([int]($wait * 1000)) }
+
+    $request = @{
+        Uri        = $url
+        Headers    = @{ 'User-Agent' = $UserAgent; 'Accept' = 'application/json' }
+        TimeoutSec = $TimeoutSec
     }
+    if ($Proxy) { $request.Proxy = $Proxy }
 
-    $lastError = $null
-    foreach ($endpoint in $endpoints) {
-        for ($attempt = 1; $attempt -le 2; $attempt++) {
-            try {
-                $wait = 1.5 - ((Get-Date) - $script:lastRequestAt).TotalSeconds
-                if ($wait -gt 0) { Start-Sleep -Milliseconds ([int]($wait * 1000)) }
-
-                $request = @{
-                    Uri        = $endpoint
-                    Method     = 'Post'
-                    Body       = @{ data = $query }
-                    Headers    = @{ 'User-Agent' = $UserAgent; 'Accept' = 'application/json' }
-                    TimeoutSec = $TimeoutSec
-                }
-                if ($Proxy) { $request.Proxy = $Proxy }
-
-                $response = Invoke-RestMethod @request
-                $script:lastRequestAt = Get-Date
-
-                if ($response.remark) { throw [string]$response.remark }
-
-                if ($script:activeEndpoint -ne $endpoint) {
-                    $script:activeEndpoint = $endpoint
-                    [System.IO.File]::WriteAllText($endpointFile, $endpoint, (New-Object System.Text.UTF8Encoding($false)))
-                    Write-Output ('[gallery] using overpass endpoint {0}' -f $endpoint)
-                }
-                return $response.elements
-            } catch {
-                $lastError = $_.Exception.Message
-                # 502/503/504 are usually transient; give the same mirror one retry.
-                $retryable = $lastError -match '\b(502|503|504)\b'
-                if ($attempt -lt 2 -and $retryable) {
-                    Write-Output ('[gallery] retrying {0} after: {1}' -f $endpoint, $lastError)
-                    Start-Sleep -Seconds 2
-                    continue
-                }
-                Write-Warning ('[gallery] endpoint failed: {0} ({1})' -f $endpoint, $lastError)
-                break
-            }
-        }
-    }
-
-    $script:networkDown = $true
-    Write-Warning '[gallery] every mirror failed; skipping the rest of the lookups in this run'
-    throw ('no overpass endpoint answered: ' + $lastError)
-}
-# Overpass gives us the real admin_level of every boundary containing the point,
-# so no per-country mapping is needed. Levels outside 2..8 are dropped.
-$script:Levels = @(2, 3, 4, 5, 6, 7, 8)
-
-# Turns the is_in result into two ordered maps ("2".."8" -> name). Every level is
-# present; missing ones stay empty so the template can index them directly.
-function ConvertFrom-Overpass($elements) {
-    if (-not $elements) { return $null }
-
-    $zh = [ordered]@{}
-    $local = [ordered]@{}
-    foreach ($level in $script:Levels) {
-        $zh[[string]$level] = ''
-        $local[[string]$level] = ''
-    }
-
-    $boundaries = @()
-    foreach ($element in $elements) {
-        $tags = $element.tags
-        if (-not $tags) { continue }
-        if ([string]$tags.boundary -ne 'administrative') { continue }
-
-        $level = 0
-        if (-not [int]::TryParse([string]$tags.admin_level, [ref]$level)) { continue }
-        if ($level -lt 2 -or $level -gt 8) { continue }
-
-        $boundaries += [pscustomobject]@{ Level = $level; Tags = $tags }
-    }
-
-    $seenZh = @{}
-    $seenLocal = @{}
-
-    foreach ($entry in ($boundaries | Sort-Object Level)) {
-        $key = [string]$entry.Level
-
-        $localName = ([string]$entry.Tags.name).Trim()
-        $zhRaw = [string]$entry.Tags.'name:zh'
-        if (-not $zhRaw) { $zhRaw = [string]$entry.Tags.'name:zh-Hans' }
-        $zhName = if ($zhRaw) { Get-PrimaryName $zhRaw } else { $localName }
-
-        if ($localName -and -not $local[$key] -and -not $seenLocal.ContainsKey($localName)) {
-            $local[$key] = $localName
-            $seenLocal[$localName] = $true
-        }
-        if ($zhName -and -not $zh[$key] -and -not $seenZh.ContainsKey($zhName)) {
-            $zh[$key] = $zhName
-            $seenZh[$zhName] = $true
-        }
-    }
-
-    $filled = @($zh.Values | Where-Object { $_ }).Count + @($local.Values | Where-Object { $_ }).Count
-    if ($filled -eq 0) { return $null }
-
-    return [pscustomobject]@{ zh = $zh; local = $local; source = 'overpass' }
+    $response = Invoke-RestMethod @request
+    $script:lastRequestAt = Get-Date
+    return $response
 }
 
-# Chinese names in OSM often look like "宫城县；宮城縣" (simplified; traditional).
-# Keep the first segment only; traditional belongs to a later i18n pass.
+# Turns a Nominatim address object into an ordered map with a fixed set of keys.
+# Keys keep Nominatim's semantic names; an empty string means "nothing at this
+# level", so the template can index every key without guards.
+function ConvertFrom-Nominatim($address, [switch]$SimplifyChinese) {
+    if (-not $address) { return $null }
+
+    $levels = [ordered]@{}
+    $seen = @{}
+    foreach ($key in $script:PlaceKeys) { $levels[$key] = '' }
+
+    foreach ($key in $script:PlaceKeys) {
+        $value = $address.$key
+        if (-not $value) { continue }
+
+        $value = [string]$value
+        if ($SimplifyChinese) { $value = Get-PrimaryName $value }
+        $value = $value.Trim()
+        if ([string]::IsNullOrWhiteSpace($value)) { continue }
+        if ($seen.ContainsKey($value)) { continue }
+
+        $seen[$value] = $true
+        $levels[$key] = $value
+    }
+
+    if ((@($levels.Values | Where-Object { $_ })).Count -eq 0) { return $null }
+    return $levels
+}
 function Get-PrimaryName([string]$value) {
     if ([string]::IsNullOrWhiteSpace($value)) { return $null }
     $first = ($value -split '[;；]')[0].Trim()
@@ -449,9 +370,14 @@ function Resolve-Place([double]$lat, [double]$lon, [switch]$Refresh) {
     if ($script:networkDown) { return $null }
 
     try {
-        $elements = Invoke-Overpass $lat $lon
-        $place = ConvertFrom-Overpass $elements
-        if (-not $place) { return $null }
+        $zh = Invoke-Nominatim $lat $lon 'zh'
+        $local = Invoke-Nominatim $lat $lon ''
+        $place = [pscustomobject]@{
+            zh     = ConvertFrom-Nominatim $zh.address -SimplifyChinese
+            local  = ConvertFrom-Nominatim $local.address
+            source = 'nominatim'
+        }
+        if (-not $place.zh -and -not $place.local) { return $null }
         $placeCache[$key] = $place
         $script:placeCacheDirty = $true
         Save-PlaceCache
@@ -560,11 +486,11 @@ if ($RetryPlaces -or $RefreshPlaces) {
     foreach ($entry in @($entries)) {
         if (-not $RefreshPlaces -and $entry.place) { continue }
 
-        # Skip entries that already came from Overpass, so repeated runs make
+        # Skip entries that already came from Nominatim, so repeated runs make
         # progress instead of re-querying everything. Data produced by the old
         # Nominatim mapping has no source marker and is re-fetched.
         if ($RefreshPlaces -and -not $ForcePlaces -and $entry.place) {
-            if ($entry.place.source -eq 'overpass') { continue }
+            if ($entry.place.source -eq 'nominatim') { continue }
         }
         $sourcePath = Join-Path $SourceDir $entry.source
         if (-not (Test-Path -LiteralPath $sourcePath)) { continue }
@@ -608,7 +534,7 @@ foreach ($entry in $sorted) {
 }
 
 $manifest = [pscustomobject]@{
-    schema       = 5
+    schema       = 6
     generated_at = (Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ')
     items        = @($clean)
 }
@@ -618,5 +544,6 @@ $json = $manifest | ConvertTo-Json -Depth 6
 Save-PlaceCache
 
 Write-Output ('[gallery] {0} converted, {1} unchanged, {2} failed, {3} items' -f $converted, $skipped, $failed, $clean.Count)
+
 
 

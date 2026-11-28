@@ -11,12 +11,10 @@ subheading: 一些照片和截图
 {%- assign generated = site.data.gallery_generated.items -%}
 
 {%- comment -%}
-  灯箱里显示哪些行政区划层级：这里写 OSM 的 admin_level 数字，按顺序拼接。
-  清单里每一级都是一个固定字段，没有就是空字符串，例如
-    place.zh = { "2": "日本", "3": "", "4": "宫城县", "5": "", "6": "宫城郡", "7": "", "8": "松岛町" }
-  2=国家 4=省/州 6=郡/县 8=市/町，3/5/7 基本没有对应字段。
+  地名：把 place.zh / place.local 里所有非空字段按 JSON 里的顺序拼起来。
+  JSON 里的顺序就是从大到小（country → state → county → city → town → …），
+  所以这里不用再维护一份字段白名单。
 {%- endcomment -%}
-{%- assign place_levels = "2,4,6,7,8" | split: "," -%}
 
 {%- if manual and manual.size > 0 -%}
 
@@ -49,12 +47,14 @@ subheading: 一些照片和截图
   {%- assign zh_text = '' %}
   {%- assign local_text = '' %}
   {%- if p %}
-    {%- assign probe = p.zh["2"] | default: p.zh["4"] | default: p.zh["6"] | default: p.zh["8"] %}
+    {%- assign probe = p.zh.country | default: p.zh.state | default: p.zh.city | default: p.zh.town | default: p.zh.county | default: p.zh.state_district | default: p.zh.district | default: p.zh["2"] %}
     {%- if probe %}
-      {%- for lv in place_levels %}
-        {%- assign zv = p.zh[lv] %}
+      {%- for pair in p.zh %}
+        {%- assign zv = pair[1] %}
         {%- if zv.size > 0 %}{% assign zh_text = zh_text | append: zv | append: ' ' %}{% endif %}
-        {%- assign lv_local = p.local[lv] %}
+      {%- endfor %}
+      {%- for pair in p.local %}
+        {%- assign lv_local = pair[1] %}
         {%- if lv_local.size > 0 %}{% assign local_text = local_text | append: lv_local | append: ' ' %}{% endif %}
       {%- endfor %}
     {%- else %}
@@ -182,7 +182,8 @@ subheading: 一些照片和截图
   .lightbox-stage {
     margin: 0;
     max-width: 94vw;
-    max-height: 88vh;
+    max-height: 82vh;
+    overflow-y: auto;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -190,7 +191,7 @@ subheading: 一些照片和截图
   }
   .lightbox-img {
     max-width: 94vw;
-    max-height: 78vh;
+    max-height: 68vh;
     object-fit: contain;
     border-radius: 4px;
     box-shadow: 0 12px 48px rgba(0, 0, 0, .55);
@@ -211,6 +212,10 @@ subheading: 一些照片和截图
   }
   .lightbox-info .lightbox-place {
     color: rgba(255, 255, 255, .9);
+  }
+  .lightbox-info .lightbox-place-local {
+    opacity: .62;
+    font-size: .95em;
   }
   .lightbox-btn {
     position: absolute;

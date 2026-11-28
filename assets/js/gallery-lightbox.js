@@ -57,11 +57,9 @@
 
     var place = link.getAttribute('data-place') || '';
     var placeLocal = link.getAttribute('data-place-local') || '';
-    if (place || placeLocal) {
-      var text = place && placeLocal && place !== placeLocal
-        ? place + ' / ' + placeLocal
-        : (place || placeLocal);
-      rows.push({ text: text, className: 'lightbox-place' });
+    if (place) { rows.push({ text: place, className: 'lightbox-place' }); }
+    if (placeLocal && placeLocal !== place) {
+      rows.push({ text: placeLocal, className: 'lightbox-place lightbox-place-local' });
     }
 
     return rows;

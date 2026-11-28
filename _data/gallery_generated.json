@@ -1,6 +1,6 @@
 {
-  "schema": 5,
-  "generated_at": "2026-11-27T22:35:38Z",
+  "schema": 6,
+  "generated_at": "2026-11-28T20:18:36Z",
   "items": [
     {
       "file": "dsc2575",
@@ -21,23 +21,32 @@
       },
       "place": {
         "zh": {
-          "2": "英国",
-          "3": "",
-          "4": "英格兰",
-          "5": "",
-          "6": "West Yorkshire",
-          "7": "",
-          "8": "Calderdale"
+          "country": "英国",
+          "state": "英格兰",
+          "province": "",
+          "state_district": "West Yorkshire",
+          "county": "",
+          "municipality": "",
+          "city": "Calderdale",
+          "town": "Ripponden",
+          "village": "",
+          "district": "",
+          "city_district": ""
         },
         "local": {
-          "2": "United Kingdom",
-          "3": "",
-          "4": "England",
-          "5": "",
-          "6": "West Yorkshire",
-          "7": "",
-          "8": "Calderdale"
-        }
+          "country": "United Kingdom",
+          "state": "England",
+          "province": "",
+          "state_district": "West Yorkshire",
+          "county": "",
+          "municipality": "",
+          "city": "Kirklees",
+          "town": "Ripponden",
+          "village": "",
+          "district": "",
+          "city_district": ""
+        },
+        "source": "nominatim"
       }
     },
     {
@@ -59,23 +68,32 @@
       },
       "place": {
         "zh": {
-          "2": "英国",
-          "3": "",
-          "4": "英格兰",
-          "5": "",
-          "6": "Westmorland and Furness",
-          "7": "",
-          "8": "Aisgill"
+          "country": "英国",
+          "state": "英格兰",
+          "province": "",
+          "state_district": "",
+          "county": "Westmorland and Furness",
+          "municipality": "",
+          "city": "",
+          "town": "",
+          "village": "",
+          "district": "",
+          "city_district": ""
         },
         "local": {
-          "2": "United Kingdom",
-          "3": "",
-          "4": "England",
-          "5": "",
-          "6": "Westmorland and Furness",
-          "7": "",
-          "8": "Aisgill"
-        }
+          "country": "United Kingdom",
+          "state": "England",
+          "province": "",
+          "state_district": "",
+          "county": "Westmorland and Furness",
+          "municipality": "",
+          "city": "",
+          "town": "",
+          "village": "",
+          "district": "",
+          "city_district": ""
+        },
+        "source": "nominatim"
       }
     },
     {
@@ -97,23 +115,32 @@
       },
       "place": {
         "zh": {
-          "2": "英国",
-          "3": "",
-          "4": "英格兰",
-          "5": "",
-          "6": "Westmorland and Furness",
-          "7": "",
-          "8": "Aisgill"
+          "country": "英国",
+          "state": "英格兰",
+          "province": "",
+          "state_district": "",
+          "county": "Westmorland and Furness",
+          "municipality": "",
+          "city": "",
+          "town": "",
+          "village": "",
+          "district": "",
+          "city_district": ""
         },
         "local": {
-          "2": "United Kingdom",
-          "3": "",
-          "4": "England",
-          "5": "",
-          "6": "Westmorland and Furness",
-          "7": "",
-          "8": "Aisgill"
-        }
+          "country": "United Kingdom",
+          "state": "England",
+          "province": "",
+          "state_district": "",
+          "county": "Westmorland and Furness",
+          "municipality": "",
+          "city": "",
+          "town": "",
+          "village": "",
+          "district": "",
+          "city_district": ""
+        },
+        "source": "nominatim"
       }
     },
     {
@@ -157,23 +184,32 @@
       },
       "place": {
         "zh": {
-          "2": "英国",
-          "3": "",
-          "4": "英格兰",
-          "5": "",
-          "6": "Warrington",
-          "7": "",
-          "8": "温威克"
+          "country": "英国",
+          "state": "英格兰",
+          "province": "",
+          "state_district": "",
+          "county": "Warrington",
+          "municipality": "",
+          "city": "",
+          "town": "",
+          "village": "温威克",
+          "district": "",
+          "city_district": ""
         },
         "local": {
-          "2": "United Kingdom",
-          "3": "",
-          "4": "England",
-          "5": "",
-          "6": "Warrington",
-          "7": "",
-          "8": "Winwick"
-        }
+          "country": "United Kingdom",
+          "state": "England",
+          "province": "",
+          "state_district": "",
+          "county": "Warrington",
+          "municipality": "",
+          "city": "",
+          "town": "",
+          "village": "Winwick",
+          "district": "",
+          "city_district": ""
+        },
+        "source": "nominatim"
       }
     },
     {
@@ -195,23 +231,32 @@
       },
       "place": {
         "zh": {
-          "2": "日本",
-          "3": "",
-          "4": "福岛县",
-          "5": "",
-          "6": "大沼郡",
-          "7": "",
-          "8": "三島町"
+          "country": "日本",
+          "state": "",
+          "province": "福岛县",
+          "state_district": "",
+          "county": "大沼郡",
+          "municipality": "",
+          "city": "",
+          "town": "三島町",
+          "village": "",
+          "district": "",
+          "city_district": ""
         },
         "local": {
-          "2": "日本",
-          "3": "",
-          "4": "福島県",
-          "5": "",
-          "6": "大沼郡",
-          "7": "",
-          "8": "三島町"
-        }
+          "country": "日本",
+          "state": "",
+          "province": "福島県",
+          "state_district": "",
+          "county": "大沼郡",
+          "municipality": "",
+          "city": "",
+          "town": "三島町",
+          "village": "",
+          "district": "",
+          "city_district": ""
+        },
+        "source": "nominatim"
       }
     },
     {
@@ -233,23 +278,32 @@
       },
       "place": {
         "zh": {
-          "2": "日本",
-          "3": "",
-          "4": "宫城县",
-          "5": "",
-          "6": "",
-          "7": "",
-          "8": "鹽竃市"
+          "country": "日本",
+          "state": "",
+          "province": "宫城县",
+          "state_district": "",
+          "county": "",
+          "municipality": "",
+          "city": "鹽竃市",
+          "town": "",
+          "village": "",
+          "district": "",
+          "city_district": ""
         },
         "local": {
-          "2": "日本",
-          "3": "",
-          "4": "宮城県",
-          "5": "",
-          "6": "",
-          "7": "",
-          "8": "塩竈市"
-        }
+          "country": "日本",
+          "state": "",
+          "province": "宮城県",
+          "state_district": "",
+          "county": "",
+          "municipality": "",
+          "city": "塩竈市",
+          "town": "",
+          "village": "",
+          "district": "",
+          "city_district": ""
+        },
+        "source": "nominatim"
       }
     },
     {
@@ -271,23 +325,32 @@
       },
       "place": {
         "zh": {
-          "2": "日本",
-          "3": "",
-          "4": "福岛县",
-          "5": "",
-          "6": "大沼郡",
-          "7": "金山町",
-          "8": ""
+          "country": "日本",
+          "state": "",
+          "province": "福岛县",
+          "state_district": "",
+          "county": "大沼郡",
+          "municipality": "",
+          "city": "",
+          "town": "金山町",
+          "village": "",
+          "district": "",
+          "city_district": ""
         },
         "local": {
-          "2": "日本",
-          "3": "",
-          "4": "福島県",
-          "5": "",
-          "6": "大沼郡",
-          "7": "金山町",
-          "8": ""
-        }
+          "country": "日本",
+          "state": "",
+          "province": "福島県",
+          "state_district": "",
+          "county": "大沼郡",
+          "municipality": "",
+          "city": "",
+          "town": "金山町",
+          "village": "",
+          "district": "",
+          "city_district": ""
+        },
+        "source": "nominatim"
       }
     }
   ]
