@@ -4,8 +4,8 @@ title: 关于
 permalink: /about/
 banner: /assets/images/banners/banner-home-01.jpg
 banner_html: banner-simple.html
-heading: 关于
-subheading: 这个站点，和写它的人
+heading: 关于这罐
+subheading: 写它的人，和存下来的东西
 ---
 
 <!-- 占位内容：正式写的时候整段替换掉。改这个文件即可：my-blog/about.markdown -->
