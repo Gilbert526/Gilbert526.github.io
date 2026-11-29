@@ -1,75 +1,17 @@
 {
   "schema": 6,
   "places": {
-    "12ed568d883d": {
-      "zh": {
-        "country": "日本",
-        "state": "",
-        "province": "福岛县",
-        "state_district": "",
-        "county": "大沼郡",
-        "municipality": "",
-        "city": "",
-        "town": "三島町",
-        "village": "",
-        "district": "",
-        "city_district": ""
-      },
-      "local": {
-        "country": "日本",
-        "state": "",
-        "province": "福島県",
-        "state_district": "",
-        "county": "大沼郡",
-        "municipality": "",
-        "city": "",
-        "town": "三島町",
-        "village": "",
-        "district": "",
-        "city_district": ""
-      },
-      "source": "nominatim"
-    },
-    "c3a4dccf696f": {
-      "zh": {
-        "country": "日本",
-        "state": "",
-        "province": "宫城县",
-        "state_district": "",
-        "county": "",
-        "municipality": "",
-        "city": "鹽竃市",
-        "town": "",
-        "village": "",
-        "district": "",
-        "city_district": ""
-      },
-      "local": {
-        "country": "日本",
-        "state": "",
-        "province": "宮城県",
-        "state_district": "",
-        "county": "",
-        "municipality": "",
-        "city": "塩竈市",
-        "town": "",
-        "village": "",
-        "district": "",
-        "city_district": ""
-      },
-      "source": "nominatim"
-    },
-    "d85b96292c15": {
+    "91b0e9bca1ea": {
       "zh": {
         "country": "英国",
         "state": "英格兰",
         "province": "",
-        "state_district": "York and North Yorkshire",
-        "county": "North Yorkshire",
+        "state_district": "",
+        "county": "Westmorland and Furness",
         "municipality": "",
         "city": "",
         "town": "",
-        "village": "Ingleton",
+        "village": "Garsdale",
         "district": "",
         "city_district": ""
       },
@@ -77,70 +19,12 @@
         "country": "United Kingdom",
         "state": "England",
         "province": "",
-        "state_district": "York and North Yorkshire",
-        "county": "North Yorkshire",
+        "state_district": "",
+        "county": "Westmorland and Furness",
         "municipality": "",
         "city": "",
         "town": "",
-        "village": "Ingleton",
-        "district": "",
-        "city_district": ""
-      },
-      "source": "nominatim"
-    },
-    "033647b4c6ea": {
-      "zh": {
-        "country": "日本",
-        "state": "",
-        "province": "福岛县",
-        "state_district": "",
-        "county": "大沼郡",
-        "municipality": "",
-        "city": "",
-        "town": "金山町",
-        "village": "",
-        "district": "",
-        "city_district": ""
-      },
-      "local": {
-        "country": "日本",
-        "state": "",
-        "province": "福島県",
-        "state_district": "",
-        "county": "大沼郡",
-        "municipality": "",
-        "city": "",
-        "town": "金山町",
-        "village": "",
-        "district": "",
-        "city_district": ""
-      },
-      "source": "nominatim"
-    },
-    "bfdefc8cd9c9": {
-      "zh": {
-        "country": "英国",
-        "state": "英格兰",
-        "province": "",
-        "state_district": "West Yorkshire",
-        "county": "",
-        "municipality": "",
-        "city": "Calderdale",
-        "town": "Ripponden",
-        "village": "",
-        "district": "",
-        "city_district": ""
-      },
-      "local": {
-        "country": "United Kingdom",
-        "state": "England",
-        "province": "",
-        "state_district": "West Yorkshire",
-        "county": "",
-        "municipality": "",
-        "city": "Kirklees",
-        "town": "Ripponden",
-        "village": "",
+        "village": "Garsdale",
         "district": "",
         "city_district": ""
       },
@@ -175,6 +59,151 @@
       },
       "source": "nominatim"
     },
+    "c3a4dccf696f": {
+      "zh": {
+        "country": "日本",
+        "state": "",
+        "province": "宫城县",
+        "state_district": "",
+        "county": "",
+        "municipality": "",
+        "city": "鹽竃市",
+        "town": "",
+        "village": "",
+        "district": "",
+        "city_district": ""
+      },
+      "local": {
+        "country": "日本",
+        "state": "",
+        "province": "宮城県",
+        "state_district": "",
+        "county": "",
+        "municipality": "",
+        "city": "塩竈市",
+        "town": "",
+        "village": "",
+        "district": "",
+        "city_district": ""
+      },
+      "source": "nominatim"
+    },
+    "b50310195d56": {
+      "zh": {
+        "country": "英国",
+        "state": "威尔士",
+        "province": "",
+        "state_district": "",
+        "county": "康威郡自治市",
+        "municipality": "",
+        "city": "",
+        "town": "Llandudno",
+        "village": "",
+        "district": "",
+        "city_district": ""
+      },
+      "local": {
+        "country": "United Kingdom",
+        "state": "Cymru / Wales",
+        "province": "",
+        "state_district": "",
+        "county": "Conwy",
+        "municipality": "",
+        "city": "",
+        "town": "Llandudno",
+        "village": "",
+        "district": "",
+        "city_district": ""
+      },
+      "source": "nominatim"
+    },
+    "6edf876e5511": {
+      "zh": {
+        "country": "英国",
+        "state": "英格兰",
+        "province": "",
+        "state_district": "East Midlands",
+        "county": "Nottinghamshire",
+        "municipality": "",
+        "city": "拉什克利夫",
+        "town": "",
+        "village": "Ratcliffe on Soar",
+        "district": "",
+        "city_district": ""
+      },
+      "local": {
+        "country": "United Kingdom",
+        "state": "England",
+        "province": "",
+        "state_district": "East Midlands",
+        "county": "Nottinghamshire",
+        "municipality": "",
+        "city": "Rushcliffe",
+        "town": "",
+        "village": "Ratcliffe on Soar",
+        "district": "",
+        "city_district": ""
+      },
+      "source": "nominatim"
+    },
+    "d367454feed6": {
+      "zh": {
+        "country": "英国",
+        "state": "英格兰",
+        "province": "",
+        "state_district": "York and North Yorkshire",
+        "county": "North Yorkshire",
+        "municipality": "",
+        "city": "",
+        "town": "",
+        "village": "Colton",
+        "district": "",
+        "city_district": ""
+      },
+      "local": {
+        "country": "United Kingdom",
+        "state": "England",
+        "province": "",
+        "state_district": "York and North Yorkshire",
+        "county": "North Yorkshire",
+        "municipality": "",
+        "city": "",
+        "town": "",
+        "village": "Colton",
+        "district": "",
+        "city_district": ""
+      },
+      "source": "nominatim"
+    },
+    "12ed568d883d": {
+      "zh": {
+        "country": "日本",
+        "state": "",
+        "province": "福岛县",
+        "state_district": "",
+        "county": "大沼郡",
+        "municipality": "",
+        "city": "",
+        "town": "三島町",
+        "village": "",
+        "district": "",
+        "city_district": ""
+      },
+      "local": {
+        "country": "日本",
+        "state": "",
+        "province": "福島県",
+        "state_district": "",
+        "county": "大沼郡",
+        "municipality": "",
+        "city": "",
+        "town": "三島町",
+        "village": "",
+        "district": "",
+        "city_district": ""
+      },
+      "source": "nominatim"
+    },
     "c824b48d62de": {
       "zh": {
         "country": "英国",
@@ -198,6 +227,267 @@
         "municipality": "",
         "city": "",
         "town": "",
+        "village": "",
+        "district": "",
+        "city_district": ""
+      },
+      "source": "nominatim"
+    },
+    "c36787dc4ec2": {
+      "zh": {
+        "country": "英国",
+        "state": "英格兰",
+        "province": "",
+        "state_district": "North East",
+        "county": "Northumberland",
+        "municipality": "",
+        "city": "",
+        "town": "Berwick-upon-Tweed",
+        "village": "Spittal",
+        "district": "",
+        "city_district": ""
+      },
+      "local": {
+        "country": "United Kingdom",
+        "state": "England",
+        "province": "",
+        "state_district": "North East",
+        "county": "Northumberland",
+        "municipality": "",
+        "city": "",
+        "town": "Berwick-upon-Tweed",
+        "village": "Spittal",
+        "district": "",
+        "city_district": ""
+      },
+      "source": "nominatim"
+    },
+    "2528a01aa345": {
+      "zh": {
+        "country": "日本",
+        "state": "",
+        "province": "北海道",
+        "state_district": "",
+        "county": "",
+        "municipality": "",
+        "city": "函館市",
+        "town": "",
+        "village": "",
+        "district": "",
+        "city_district": ""
+      },
+      "local": {
+        "country": "日本",
+        "state": "",
+        "province": "北海道",
+        "state_district": "",
+        "county": "",
+        "municipality": "",
+        "city": "函館市",
+        "town": "",
+        "village": "",
+        "district": "",
+        "city_district": ""
+      },
+      "source": "nominatim"
+    },
+    "150e4bb5ee62": {
+      "zh": {
+        "country": "英国",
+        "state": "苏格兰",
+        "province": "",
+        "state_district": "",
+        "county": "高地",
+        "municipality": "",
+        "city": "",
+        "town": "",
+        "village": "Kinlochewe",
+        "district": "",
+        "city_district": ""
+      },
+      "local": {
+        "country": "United Kingdom",
+        "state": "Alba / Scotland",
+        "province": "",
+        "state_district": "",
+        "county": "Highland",
+        "municipality": "",
+        "city": "",
+        "town": "",
+        "village": "Kinlochewe",
+        "district": "",
+        "city_district": ""
+      },
+      "source": "nominatim"
+    },
+    "033647b4c6ea": {
+      "zh": {
+        "country": "日本",
+        "state": "",
+        "province": "福岛县",
+        "state_district": "",
+        "county": "大沼郡",
+        "municipality": "",
+        "city": "",
+        "town": "金山町",
+        "village": "",
+        "district": "",
+        "city_district": ""
+      },
+      "local": {
+        "country": "日本",
+        "state": "",
+        "province": "福島県",
+        "state_district": "",
+        "county": "大沼郡",
+        "municipality": "",
+        "city": "",
+        "town": "金山町",
+        "village": "",
+        "district": "",
+        "city_district": ""
+      },
+      "source": "nominatim"
+    },
+    "77961b5fc15c": {
+      "zh": {
+        "country": "英国",
+        "state": "苏格兰",
+        "province": "",
+        "state_district": "",
+        "county": "高地",
+        "municipality": "",
+        "city": "",
+        "town": "",
+        "village": "Kyleakin",
+        "district": "",
+        "city_district": ""
+      },
+      "local": {
+        "country": "United Kingdom",
+        "state": "Alba / Scotland",
+        "province": "",
+        "state_district": "",
+        "county": "Highland",
+        "municipality": "",
+        "city": "",
+        "town": "",
+        "village": "Kyleakin",
+        "district": "",
+        "city_district": ""
+      },
+      "source": "nominatim"
+    },
+    "08ab5b746480": {
+      "zh": {
+        "country": "英国",
+        "state": "英格兰",
+        "province": "",
+        "state_district": "Liverpool City Region",
+        "county": "",
+        "municipality": "",
+        "city": "利物浦",
+        "town": "",
+        "village": "",
+        "district": "",
+        "city_district": ""
+      },
+      "local": {
+        "country": "United Kingdom",
+        "state": "England",
+        "province": "",
+        "state_district": "Liverpool City Region",
+        "county": "",
+        "municipality": "",
+        "city": "Liverpool",
+        "town": "",
+        "village": "",
+        "district": "",
+        "city_district": ""
+      },
+      "source": "nominatim"
+    },
+    "c7577c1d021d": {
+      "zh": {
+        "country": "英国",
+        "state": "英格兰",
+        "province": "",
+        "state_district": "West Yorkshire",
+        "county": "",
+        "municipality": "",
+        "city": "韋克菲爾德市",
+        "town": "",
+        "village": "Walton",
+        "district": "",
+        "city_district": ""
+      },
+      "local": {
+        "country": "United Kingdom",
+        "state": "England",
+        "province": "",
+        "state_district": "West Yorkshire",
+        "county": "",
+        "municipality": "",
+        "city": "Wakefield",
+        "town": "",
+        "village": "Walton",
+        "district": "",
+        "city_district": ""
+      },
+      "source": "nominatim"
+    },
+    "d85b96292c15": {
+      "zh": {
+        "country": "英国",
+        "state": "英格兰",
+        "province": "",
+        "state_district": "York and North Yorkshire",
+        "county": "North Yorkshire",
+        "municipality": "",
+        "city": "",
+        "town": "",
+        "village": "Ingleton",
+        "district": "",
+        "city_district": ""
+      },
+      "local": {
+        "country": "United Kingdom",
+        "state": "England",
+        "province": "",
+        "state_district": "York and North Yorkshire",
+        "county": "North Yorkshire",
+        "municipality": "",
+        "city": "",
+        "town": "",
+        "village": "Ingleton",
+        "district": "",
+        "city_district": ""
+      },
+      "source": "nominatim"
+    },
+    "bfdefc8cd9c9": {
+      "zh": {
+        "country": "英国",
+        "state": "英格兰",
+        "province": "",
+        "state_district": "West Yorkshire",
+        "county": "",
+        "municipality": "",
+        "city": "Calderdale",
+        "town": "Ripponden",
+        "village": "",
+        "district": "",
+        "city_district": ""
+      },
+      "local": {
+        "country": "United Kingdom",
+        "state": "England",
+        "province": "",
+        "state_district": "West Yorkshire",
+        "county": "",
+        "municipality": "",
+        "city": "Kirklees",
+        "town": "Ripponden",
         "village": "",
         "district": "",
         "city_district": ""

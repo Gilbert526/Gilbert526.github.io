@@ -1,7 +1,54 @@
 {
   "schema": 6,
-  "generated_at": "2026-11-28T22:09:01Z",
+  "generated_at": "2026-11-29T20:30:44Z",
   "items": [
+    {
+      "file": "dsc3149",
+      "full": "/assets/images/gallery/dsc3149.jpg",
+      "thumb": "/assets/images/gallery/thumbs/dsc3149.jpg",
+      "width": 1600,
+      "height": 1065,
+      "source": "_DSC3149.jpg",
+      "source_mtime": 1776638904,
+      "source_size": 17455610,
+      "taken_at": "2026-04",
+      "meta": {
+        "camera": "NIKON Z 6",
+        "lens": "NIKKOR Z 70-200mm f/2.8 VR S",
+        "aperture": "f/2.8",
+        "shutter": "1/2500",
+        "iso": 100
+      },
+      "place": {
+        "zh": {
+          "country": "英国",
+          "state": "英格兰",
+          "province": "",
+          "state_district": "York and North Yorkshire",
+          "county": "North Yorkshire",
+          "municipality": "",
+          "city": "",
+          "town": "",
+          "village": "Ingleton",
+          "district": "",
+          "city_district": ""
+        },
+        "local": {
+          "country": "United Kingdom",
+          "state": "England",
+          "province": "",
+          "state_district": "York and North Yorkshire",
+          "county": "North Yorkshire",
+          "municipality": "",
+          "city": "",
+          "town": "",
+          "village": "Ingleton",
+          "district": "",
+          "city_district": ""
+        },
+        "source": "nominatim"
+      }
+    },
     {
       "file": "dsc2575",
       "full": "/assets/images/gallery/dsc2575.jpg",
@@ -141,28 +188,6 @@
           "city_district": ""
         },
         "source": "nominatim"
-      }
-    },
-    {
-      "file": "dsc3149",
-      "full": "/assets/images/gallery/dsc3149.jpg",
-      "thumb": "/assets/images/gallery/thumbs/dsc3149.jpg",
-      "width": 1600,
-      "height": 1065,
-      "source": "_DSC3149.jpg",
-      "source_mtime": 1776638904,
-      "source_size": 17455610,
-      "taken_at": "2026-04",
-      "meta": {
-        "camera": "NIKON Z 6",
-        "lens": "NIKKOR Z 70-200mm f/2.8 VR S",
-        "aperture": "f/2.8",
-        "shutter": "1/2500",
-        "iso": 100
-      },
-      "place": {
-        "zh": "英国 英格兰 York and North Yorkshire Ingleton",
-        "local": "United Kingdom England York and North Yorkshire Ingleton"
       }
     },
     {
@@ -346,6 +371,476 @@
           "municipality": "",
           "city": "",
           "town": "金山町",
+          "village": "",
+          "district": "",
+          "city_district": ""
+        },
+        "source": "nominatim"
+      }
+    },
+    {
+      "file": "dsc0003",
+      "full": "/assets/images/gallery/dsc0003.jpg",
+      "thumb": "/assets/images/gallery/thumbs/dsc0003.jpg",
+      "width": 1600,
+      "height": 1065,
+      "source": "_DSC0003.jpg",
+      "source_mtime": 1754615889,
+      "source_size": 22438154,
+      "taken_at": "2025-08",
+      "meta": {
+        "camera": "NIKON Z 6",
+        "lens": "24.0-70.0 mm f/2.8",
+        "aperture": "f/2.8",
+        "shutter": "1/15",
+        "iso": 800
+      },
+      "place": {
+        "zh": {
+          "country": "英国",
+          "state": "英格兰",
+          "province": "",
+          "state_district": "East Midlands",
+          "county": "Nottinghamshire",
+          "municipality": "",
+          "city": "拉什克利夫",
+          "town": "",
+          "village": "Ratcliffe on Soar",
+          "district": "",
+          "city_district": ""
+        },
+        "local": {
+          "country": "United Kingdom",
+          "state": "England",
+          "province": "",
+          "state_district": "East Midlands",
+          "county": "Nottinghamshire",
+          "municipality": "",
+          "city": "Rushcliffe",
+          "town": "",
+          "village": "Ratcliffe on Soar",
+          "district": "",
+          "city_district": ""
+        },
+        "source": "nominatim"
+      }
+    },
+    {
+      "file": "dsc9285",
+      "full": "/assets/images/gallery/dsc9285.jpg",
+      "thumb": "/assets/images/gallery/thumbs/dsc9285.jpg",
+      "width": 1600,
+      "height": 2405,
+      "source": "_DSC9285.jpg",
+      "source_mtime": 1753238224,
+      "source_size": 14767875,
+      "taken_at": "2025-07",
+      "meta": {
+        "camera": "NIKON Z 6",
+        "lens": "NIKKOR Z 70-200mm f/2.8 VR S",
+        "aperture": "f/4",
+        "shutter": "1/1250",
+        "iso": 100
+      },
+      "place": {
+        "zh": {
+          "country": "英国",
+          "state": "威尔士",
+          "province": "",
+          "state_district": "",
+          "county": "康威郡自治市",
+          "municipality": "",
+          "city": "",
+          "town": "Llandudno",
+          "village": "",
+          "district": "",
+          "city_district": ""
+        },
+        "local": {
+          "country": "United Kingdom",
+          "state": "Cymru / Wales",
+          "province": "",
+          "state_district": "",
+          "county": "Conwy",
+          "municipality": "",
+          "city": "",
+          "town": "Llandudno",
+          "village": "",
+          "district": "",
+          "city_district": ""
+        },
+        "source": "nominatim"
+      }
+    },
+    {
+      "file": "dsc9474",
+      "full": "/assets/images/gallery/dsc9474.jpg",
+      "thumb": "/assets/images/gallery/thumbs/dsc9474.jpg",
+      "width": 1600,
+      "height": 1065,
+      "source": "_DSC9474.jpg",
+      "source_mtime": 1753059672,
+      "source_size": 15793800,
+      "taken_at": "2025-07",
+      "meta": {
+        "camera": "NIKON Z 6",
+        "lens": "NIKKOR Z 70-200mm f/2.8 VR S",
+        "aperture": "f/2.8",
+        "shutter": "1/5000",
+        "iso": 100
+      },
+      "place": {
+        "zh": {
+          "country": "英国",
+          "state": "苏格兰",
+          "province": "",
+          "state_district": "",
+          "county": "高地",
+          "municipality": "",
+          "city": "",
+          "town": "",
+          "village": "Kyleakin",
+          "district": "",
+          "city_district": ""
+        },
+        "local": {
+          "country": "United Kingdom",
+          "state": "Alba / Scotland",
+          "province": "",
+          "state_district": "",
+          "county": "Highland",
+          "municipality": "",
+          "city": "",
+          "town": "",
+          "village": "Kyleakin",
+          "district": "",
+          "city_district": ""
+        },
+        "source": "nominatim"
+      }
+    },
+    {
+      "file": "dsc9559",
+      "full": "/assets/images/gallery/dsc9559.jpg",
+      "thumb": "/assets/images/gallery/thumbs/dsc9559.jpg",
+      "width": 1600,
+      "height": 1065,
+      "source": "_DSC9559.jpg",
+      "source_mtime": 1753059677,
+      "source_size": 16827619,
+      "taken_at": "2025-07",
+      "meta": {
+        "camera": "NIKON Z 6",
+        "lens": "NIKKOR Z 70-200mm f/2.8 VR S",
+        "aperture": "f/2.8",
+        "shutter": "1/4000",
+        "iso": 100
+      },
+      "place": {
+        "zh": {
+          "country": "英国",
+          "state": "苏格兰",
+          "province": "",
+          "state_district": "",
+          "county": "高地",
+          "municipality": "",
+          "city": "",
+          "town": "",
+          "village": "Kinlochewe",
+          "district": "",
+          "city_district": ""
+        },
+        "local": {
+          "country": "United Kingdom",
+          "state": "Alba / Scotland",
+          "province": "",
+          "state_district": "",
+          "county": "Highland",
+          "municipality": "",
+          "city": "",
+          "town": "",
+          "village": "Kinlochewe",
+          "district": "",
+          "city_district": ""
+        },
+        "source": "nominatim"
+      }
+    },
+    {
+      "file": "dsc9664",
+      "full": "/assets/images/gallery/dsc9664.jpg",
+      "thumb": "/assets/images/gallery/thumbs/dsc9664.jpg",
+      "width": 1600,
+      "height": 2405,
+      "source": "_DSC9664.jpg",
+      "source_mtime": 1753059687,
+      "source_size": 12640686,
+      "taken_at": "2025-07",
+      "meta": {
+        "camera": "NIKON Z 6",
+        "lens": "NIKKOR Z 70-200mm f/2.8 VR S",
+        "aperture": "f/2.8",
+        "shutter": "1/200",
+        "iso": 100
+      },
+      "place": {
+        "zh": {
+          "country": "英国",
+          "state": "英格兰",
+          "province": "",
+          "state_district": "North East",
+          "county": "Northumberland",
+          "municipality": "",
+          "city": "",
+          "town": "Berwick-upon-Tweed",
+          "village": "Spittal",
+          "district": "",
+          "city_district": ""
+        },
+        "local": {
+          "country": "United Kingdom",
+          "state": "England",
+          "province": "",
+          "state_district": "North East",
+          "county": "Northumberland",
+          "municipality": "",
+          "city": "",
+          "town": "Berwick-upon-Tweed",
+          "village": "Spittal",
+          "district": "",
+          "city_district": ""
+        },
+        "source": "nominatim"
+      }
+    },
+    {
+      "file": "dsc7896",
+      "full": "/assets/images/gallery/dsc7896.jpg",
+      "thumb": "/assets/images/gallery/thumbs/dsc7896.jpg",
+      "width": 1600,
+      "height": 1065,
+      "source": "_DSC7896.jpg",
+      "source_mtime": 1744763456,
+      "source_size": 15556362,
+      "taken_at": "2025-04",
+      "meta": {
+        "camera": "NIKON Z 6",
+        "lens": "NIKKOR Z 70-200mm f/2.8 VR S",
+        "aperture": "f/2.8",
+        "shutter": "1/2000",
+        "iso": 100
+      },
+      "place": {
+        "zh": {
+          "country": "英国",
+          "state": "英格兰",
+          "province": "",
+          "state_district": "West Yorkshire",
+          "county": "",
+          "municipality": "",
+          "city": "韋克菲爾德市",
+          "town": "",
+          "village": "Walton",
+          "district": "",
+          "city_district": ""
+        },
+        "local": {
+          "country": "United Kingdom",
+          "state": "England",
+          "province": "",
+          "state_district": "West Yorkshire",
+          "county": "",
+          "municipality": "",
+          "city": "Wakefield",
+          "town": "",
+          "village": "Walton",
+          "district": "",
+          "city_district": ""
+        },
+        "source": "nominatim"
+      }
+    },
+    {
+      "file": "dsc8157",
+      "full": "/assets/images/gallery/dsc8157.jpg",
+      "thumb": "/assets/images/gallery/thumbs/dsc8157.jpg",
+      "width": 1600,
+      "height": 1065,
+      "source": "_DSC8157.jpg",
+      "source_mtime": 1744583457,
+      "source_size": 13611781,
+      "taken_at": "2025-04",
+      "meta": {
+        "camera": "NIKON Z 6",
+        "lens": "NIKKOR Z 70-200mm f/2.8 VR S",
+        "aperture": "f/11",
+        "shutter": "1/100",
+        "iso": 100
+      },
+      "place": {
+        "zh": {
+          "country": "英国",
+          "state": "英格兰",
+          "province": "",
+          "state_district": "York and North Yorkshire",
+          "county": "North Yorkshire",
+          "municipality": "",
+          "city": "",
+          "town": "",
+          "village": "Colton",
+          "district": "",
+          "city_district": ""
+        },
+        "local": {
+          "country": "United Kingdom",
+          "state": "England",
+          "province": "",
+          "state_district": "York and North Yorkshire",
+          "county": "North Yorkshire",
+          "municipality": "",
+          "city": "",
+          "town": "",
+          "village": "Colton",
+          "district": "",
+          "city_district": ""
+        },
+        "source": "nominatim"
+      }
+    },
+    {
+      "file": "dsc6997",
+      "full": "/assets/images/gallery/dsc6997.jpg",
+      "thumb": "/assets/images/gallery/thumbs/dsc6997.jpg",
+      "width": 1600,
+      "height": 2405,
+      "source": "_DSC6997.jpg",
+      "source_mtime": 1718484268,
+      "source_size": 19768942,
+      "taken_at": "2024-06",
+      "meta": {
+        "camera": "NIKON Z 6",
+        "lens": "NIKKOR Z 70-200mm f/2.8 VR S",
+        "aperture": "f/2.8",
+        "shutter": "1/800",
+        "iso": 100
+      },
+      "place": {
+        "zh": {
+          "country": "英国",
+          "state": "英格兰",
+          "province": "",
+          "state_district": "",
+          "county": "Westmorland and Furness",
+          "municipality": "",
+          "city": "",
+          "town": "",
+          "village": "Garsdale",
+          "district": "",
+          "city_district": ""
+        },
+        "local": {
+          "country": "United Kingdom",
+          "state": "England",
+          "province": "",
+          "state_district": "",
+          "county": "Westmorland and Furness",
+          "municipality": "",
+          "city": "",
+          "town": "",
+          "village": "Garsdale",
+          "district": "",
+          "city_district": ""
+        },
+        "source": "nominatim"
+      }
+    },
+    {
+      "file": "dsc6464",
+      "full": "/assets/images/gallery/dsc6464.jpg",
+      "thumb": "/assets/images/gallery/thumbs/dsc6464.jpg",
+      "width": 1600,
+      "height": 2405,
+      "source": "_DSC6464.jpg",
+      "source_mtime": 1707782483,
+      "source_size": 15509359,
+      "taken_at": "2023-12",
+      "meta": {
+        "camera": "NIKON Z 6",
+        "lens": "NIKKOR Z 70-200mm f/2.8 VR S",
+        "aperture": "f/2.8",
+        "shutter": "1/500",
+        "iso": 100
+      },
+      "place": {
+        "zh": {
+          "country": "日本",
+          "state": "",
+          "province": "北海道",
+          "state_district": "",
+          "county": "",
+          "municipality": "",
+          "city": "函館市",
+          "town": "",
+          "village": "",
+          "district": "",
+          "city_district": ""
+        },
+        "local": {
+          "country": "日本",
+          "state": "",
+          "province": "北海道",
+          "state_district": "",
+          "county": "",
+          "municipality": "",
+          "city": "函館市",
+          "town": "",
+          "village": "",
+          "district": "",
+          "city_district": ""
+        },
+        "source": "nominatim"
+      }
+    },
+    {
+      "file": "dsc5599",
+      "full": "/assets/images/gallery/dsc5599.jpg",
+      "thumb": "/assets/images/gallery/thumbs/dsc5599.jpg",
+      "width": 1600,
+      "height": 1065,
+      "source": "_DSC5599.jpg",
+      "source_mtime": 1703320688,
+      "source_size": 17240749,
+      "taken_at": "2023-12",
+      "meta": {
+        "camera": "NIKON Z 6",
+        "lens": "NIKKOR Z 70-200mm f/2.8 VR S",
+        "aperture": "f/2.8",
+        "shutter": "1/160",
+        "iso": 800
+      },
+      "place": {
+        "zh": {
+          "country": "英国",
+          "state": "英格兰",
+          "province": "",
+          "state_district": "Liverpool City Region",
+          "county": "",
+          "municipality": "",
+          "city": "利物浦",
+          "town": "",
+          "village": "",
+          "district": "",
+          "city_district": ""
+        },
+        "local": {
+          "country": "United Kingdom",
+          "state": "England",
+          "province": "",
+          "state_district": "Liverpool City Region",
+          "county": "",
+          "municipality": "",
+          "city": "Liverpool",
+          "town": "",
           "village": "",
           "district": "",
           "city_district": ""
